@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Footy Time — English football at every level, from professional leagues to grassroots clubs.">
+  <title>Footy Time | English Football. Every Level.</title>
+  <style>
+    :root {
+      --bg:#0b0b0c; --panel:#151516; --panel2:#1d1d1f; --gold:#d9b45b;
+      --gold2:#f0d58d; --text:#f6f3eb; --muted:#b9b5aa; --line:#38342a;
+      --green:#80c99b;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--text); font-family:Arial,Helvetica,sans-serif; line-height:1.55; }
+    a { color:inherit; }
+    .wrap { width:min(1120px,92%); margin:auto; }
+    header { position:sticky; top:0; z-index:5; background:rgba(11,11,12,.96); border-bottom:1px solid var(--line); backdrop-filter:blur(10px); }
+    .nav { min-height:72px; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+    .brand { display:flex; align-items:center; gap:10px; text-decoration:none; font-weight:900; letter-spacing:1.5px; color:var(--gold2); font-size:1.25rem; }
+    .crest { display:grid; place-items:center; width:38px; height:38px; border:1px solid var(--gold); border-radius:11px; color:var(--gold); font-size:1.2rem; }
+    nav { display:flex; gap:7px; flex-wrap:wrap; }
+    nav button { color:var(--muted); background:transparent; border:0; padding:10px 12px; border-radius:8px; cursor:pointer; font-weight:700; }
+    nav button:hover, nav button.active { background:#292317; color:var(--gold2); }
+    .hero { padding:76px 0 58px; background:radial-gradient(ellipse at 80% 15%,#4a3918 0,transparent 34%),linear-gradient(135deg,#171512,#0b0b0c 65%); border-bottom:1px solid var(--line); }
+    .eyebrow { color:var(--gold); font-size:.78rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; }
+    h1 { font-size:clamp(2.5rem,7vw,5.2rem); line-height:.98; letter-spacing:-2px; margin:15px 0; max-width:780px; }
+    h1 span { color:var(--gold); }
+    .hero p { color:var(--muted); max-width:620px; font-size:1.1rem; }
+    .actions { display:flex; gap:12px; flex-wrap:wrap; margin-top:27px; }
+    .btn { display:inline-block; padding:12px 18px; border-radius:9px; text-decoration:none; border:1px solid var(--gold); font-weight:800; cursor:pointer; }
+    .btn.primary { background:var(--gold); color:#17130a; }
+    .btn.secondary { color:var(--gold2); background:transparent; }
+    main { padding:42px 0 70px; }
+    .section { display:none; }
+    .section.active { display:block; }
+    .section-head { margin-bottom:22px; }
+    h2 { font-size:clamp(1.7rem,4vw,2.4rem); margin:0 0 8px; }
+    .sub { color:var(--muted); margin:0; }
+    .grid { display:grid; grid-template-columns:repeat( auto-fit, minmax(220px,1fr)); gap:15px; }
+    .card { background:var(--panel); border:1px solid var(--line); border-radius:15px; padding:20px; }
+    .card h3 { margin:7px 0 5px; }
+    .card p { color:var(--muted); margin:0; }
+    .icon { font-size:1.55rem; }
+    .pill { display:inline-block; border:1px solid #5a4825; color:var(--gold2); background:#211b10; border-radius:99px; padding:4px 9px; font-size:.72rem; font-weight:800; text-transform:uppercase; letter-spacing:.6px; }
+    .toolbar { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; }
+    input, select { background:var(--panel2); color:var(--text); border:1px solid #4a463d; padding:12px 13px; border-radius:9px; font:inherit; }
+    input { flex:1; min-width:190px; }
+    select { min-width:160px; }
+    .club { display:flex; justify-content:space-between; align-items:center; gap:15px; }
+    .club small { color:var(--muted); display:block; }
+    .empty { color:var(--muted); padding:18px; border:1px dashed #514936; border-radius:12px; }
+    .notice { border-left:3px solid var(--gold); background:#1b1914; padding:14px 16px; color:var(--muted); border-radius:0 9px 9px 0; margin-top:18px; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; }
+    table { border-collapse:collapse; width:100%; min-width:520px; background:var(--panel); }
+    th,td { padding:12px 14px; text-align:left; border-bottom:1px solid var(--line); }
+    th { color:var(--gold2); font-size:.82rem; }
+    td { color:#e7e3d9; }
+    tr:last-child td { border-bottom:0; }
+    .muted { color:var(--muted); }
+    footer { border-top:1px solid var(--line); padding:25px 0; color:var(--muted); font-size:.88rem; }
+    .footer-row { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
+    @media(max-width:720px) {
+      .nav { align-items:flex-start; flex-direction:column; padding:14px 0; }
+      nav { width:100%; overflow-x:auto; flex-wrap:nowrap; padding-bottom:3px; }
+      nav button { white-space:nowrap; }
+      .hero { padding:55px 0 45px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#" aria-label="Footy Time home" onclick="showSection('home');return false;">
+      <span class="crest">⚽</span> FOOTY TIME
+    </a>
+    <nav aria-label="Main navigation">
+      <button class="active" data-section="home">Home</button>
+      <button data-section="professional">Professional</button>
+      <button data-section="grassroots">Grassroots</button>
+      <button data-section="fixtures">Fixtures</button>
+      <button data-section="tables">Tables</button>
+      <button data-section="about">About</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap">
+    <div class="eyebrow">English football · Every level · Every match</div>
+    <h1>ONE GAME.<br><span>EVERY LEVEL.</span></h1>
+    <p>From the biggest stadiums to the local pitches, Footy Time celebrates football across England.</p>
+    <div class="actions">
+      <a class="btn primary" href="#content" onclick="showSection('grassroots')">Explore grassroots</a>
+      <a class="btn secondary" href="#content" onclick="showSection('professional')">Explore professional</a>
+    </div>
+  </div>
+</section>
+
+<main class="wrap" id="content">
+  <section class="section active" id="home">
+    <div class="section-head">
+      <div class="eyebrow">Welcome to Footy Time</div>
+      <h2>Your home for English football.</h2>
+      <p class="sub">Follow professional competitions, discover grassroots clubs and celebrate the people who make football special.</p>
+    </div>
+    <div class="grid">
+      <article class="card"><div class="icon">🏆</div><span class="pill">Professional</span><h3>League football</h3><p>Coverage planned for the Premier League, Championship, League One, League Two and more.</p></article>
+      <article class="card"><div class="icon">🤝</div><span class="pill">Grassroots</span><h3>Local clubs matter</h3><p>A place to discover youth and adult grassroots teams from across England.</p></article>
+      <article class="card"><div class="icon">📅</div><span class="pill">Match centre</span><h3>Fixtures & results</h3><p>A home for match dates, kick-off times and scores once reliable data is connected.</p></article>
+      <article class="card"><div class="icon">📊</div><span class="pill">Statistics</span><h3>Tables & team info</h3><p>Competition standings, team profiles and statistics as the site grows.</p></article>
+    </div>
+    <div class="notice"><strong>Early access:</strong> This is the first version of Footy Time. Some sections are demonstrations and are not connected to live match data yet.</div>
+  </section>
+
+  <section class="section" id="professional">
+    <div class="section-head"><div class="eyebrow">The professional game</div><h2>English league football</h2><p class="sub">The competitions Footy Time aims to cover.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">🥇</div><h3>Premier League</h3><p>Top-flight English football.</p></article>
+      <article class="card"><div class="icon">🥈</div><h3>Championship</h3><p>The second tier of English league football.</p></article>
+      <article class="card"><div class="icon">🥉</div><h3>League One</h3><p>The third tier of English league football.</p></article>
+      <article class="card"><div class="icon">⚽</div><h3>League Two</h3><p>The fourth tier of English league football.</p></article>
+      <article class="card"><div class="icon">🏟️</div><h3>Non-league</h3><p>Potential future expansion into more English competitions.</p></article>
+    </div>
+  </section>
+
+  <section class="section" id="grassroots">
+    <div class="section-head"><div class="eyebrow">Every club counts</div><h2>Grassroots club finder</h2><p class="sub">Search this small sample directory. Clubs shown here are examples, not a complete or verified national directory.</p></div>
+    <div class="toolbar">
+      <input id="clubSearch" type="search" placeholder="Search club or team name…" aria-label="Search clubs">
+      <select id="clubType" aria-label="Filter club type"><option value="all">All teams</option><option value="youth">Youth football</option><option value="adult">Adult football</option></select>
+      <select id="clubRegion" aria-label="Filter region"><option value="all">All regions</option><option value="Yorkshire">Yorkshire</option></select>
+    </div>
+    <div class="grid" id="clubList" aria-live="polite"></div>
+    <div class="notice">Want your club listed? Ask a parent or guardian to help you collect the club's permission and verified public details before publishing them.</div>
+  </section>
+
+  <section class="section" id="fixtures">
+    <div class="section-head"><div class="eyebrow">Match centre</div><h2>Fixtures & results</h2><p class="sub">A match centre is planned for professional and grassroots competitions.</p></div>
+    <div class="grid">
+      <article class="card"><div class="icon">🗓️</div><h3>Upcoming fixtures</h3><p>Dates, kick-off times, competitions and venues.</p></article>
+      <article class="card"><div class="icon">✅</div><h3>Recent results</h3><p>Final scores and match summaries from verified sources.</p></article>
+    </div>
+    <div class="notice"><strong>Not live yet:</strong> No scores or fixtures are being displayed as facts until a reliable data source is connected. Do not enter guessed results.</div>
+  </section>
+
+  <section class="section" id="tables">
+    <div class="section-head"><div class="eyebrow">The standings</div><h2>League tables</h2><p class="sub">A sample layout showing how a table will look once official competition data is available.</p></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Pos</th><th>Club</th><th>Played</th><th>GD</th><th>Pts</th></tr></thead>
+        <tbody><tr><td colspan="5" class="muted">Live league tables will appear here when a verified data source is connected.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="notice">Grassroots tables can vary by league and age group. Only publish standings supplied or approved by the relevant competition.</div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="section-head"><div class="eyebrow">Our mission</div><h2>About Footy Time</h2></div>
+    <article class="card">
+      <h3>England's game. Every level.</h3>
+      <p>Footy Time is a football website concept built to bring professional and grassroots football into one place. The aim is to help fans discover clubs, follow competitions and appreciate the game at every level.</p>
+      <p style="margin-top:12px">We are starting small, learning as we go and building this one step at a time.</p>
+    </article>
+    <div class="notice"><strong>Contact:</strong> Add a dedicated business email address here later, with help from a parent or guardian. Don't publish your personal phone number, home address or school details.</div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-row">
+    <div><strong style="color:var(--gold2)">FOOTY TIME</strong><br>English football. Every level.</div>
+    <div>Independent fan project · First website version</div>
+  </div>
+</footer>
+
+<script>
+  const clubs = [
+    {name:"Chapeltown U12 Blacks", type:"youth", region:"Yorkshire", note:"Example youth team listing"},
+    {name:"Yorkshire Amateurs", type:"youth", region:"Yorkshire", note:"Example club listing"},
+    {name:"Example Youth FC", type:"youth", region:"Yorkshire", note:"Placeholder — replace with verified club details"},
+    {name:"Example Town FC", type:"adult", region:"Yorkshire", note:"Placeholder — replace with verified club details"}
+  ];
+
+  function showSection(id) {
+    document.querySelectorAll(".section").forEach(s => s.classList.toggle("active", s.id === id));
+    document.querySelectorAll("nav button").forEach(b => b.classList.toggle("active", b.dataset.section === id));
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+  document.querySelectorAll("nav button").forEach(button => {
+    button.addEventListener("click", () => showSection(button.dataset.section));
+  });
+
+  function renderClubs() {
+    const query = document.getElementById("clubSearch").value.trim().toLowerCase();
+    const type = document.getElementById("clubType").value;
+    const region = document.getElementById("clubRegion").value;
+    const filtered = clubs.filter(c =>
+      c.name.toLowerCase().includes(query) &&
+      (type === "all" || c.type === type) &&
+      (region === "all" || c.region === region)
+    );
+    const list = document.getElementById("clubList");
+    if (!filtered.length) {
+      list.innerHTML = '<div class="empty">No matching teams in this sample directory.</div>';
+      return;
+    }
+    list.innerHTML = filtered.map(c => `
+      <article class="card club">
+        <div><h3>${escapeHtml(c.name)}</h3><small>${c.region} · ${c.type === "youth" ? "Youth" : "Adult"} football</small><small>${escapeHtml(c.note)}</small></div>
+        <span class="pill">Sample</span>
+      </article>`).join("");
+  }
+  function escapeHtml(value) {
+    return value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  }
+  ["clubSearch","clubType","clubRegion"].forEach(id => {
+    document.getElementById(id).addEventListener("input", renderClubs);
+    document.getElementById(id).addEventListener("change", renderClubs);
+  });
+  renderClubs();
+</script>
+</body>
+</html>
